@@ -1,26 +1,20 @@
-# Add experience and photos
+# Adding experience and photos
 
-The Experience section is generated from experiences.json.
+Edit experiences.json to add or update a job. Each entry can have an images array. Use an empty array if you have no photos and the site will hide the gallery.
 
-## Add an entry
-
-Add an object inside the JSON array. Copy an existing object and replace its values:
+Example
 
 {
   "role": "Web Developer",
-  "organization": "Company or project",
-  "dates": "JAN 2026 — MAR 2026",
-  "highlights": ["Describe a result or responsibility.", "Add another concise detail."],
-  "image": "project-dashboard.jpg",
-  "imageAlt": "Dashboard built for the project"
+  "organization": "Company name",
+  "dates": "JAN 2027 — APR 2027",
+  "highlights": ["Built a dashboard."],
+  "images": [
+    { "file": "company/dashboard.jpg", "caption": "Dashboard overview", "alt": "A chart on the dashboard" },
+    { "file": "company/project.jpg", "caption": "Project page" }
+  ]
 }
 
-Keep commas between objects and double quotes around keys and text. Leave image and imageAlt empty if you do not want a picture.
+Upload images to experiences/images/company/ and use the path relative to experiences/images/ in the file field. Captions appear below each photo. The optional alt field describes the image for screen readers and defaults to the caption. When there are multiple images, the gallery shows previous and next buttons.
 
-## Add a picture
-
-1. Copy a JPG, PNG, or WebP file into images/.
-2. Put the exact filename in the entry's image field.
-3. Add a short description in imageAlt.
-
-Use a picture you own or have permission to share. Avoid private information and photos of people who have not agreed to appear.
+Keep commas between entries and use double quotes around text. Use photos you have permission to share and avoid private information.
