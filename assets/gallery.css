@@ -1,56 +1,114 @@
-.experience-item {
-  grid-template-columns: 150px minmax(0, 1fr) minmax(180px, 260px);
-  align-items: start;
+.portrait-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  position: relative;
+  padding: 20px 0;
 }
+.portrait-frame {
+  width: min(310px, 75%);
+  aspect-ratio: 4 / 5;
+  border-radius: 48% 48% 16px 16px;
+  padding: 9px;
+  border: 1px solid #b6c2a2;
+  background: #e4e8da;
+  box-shadow: 0 24px 55px #53614420;
+  overflow: hidden;
+}
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: inherit;
+}
+.portrait-wrap small { color: #68765e; }
+.education article { grid-template-columns: 180px minmax(0, 1fr); }
+.experience-item,
 .experience-item.no-gallery {
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px 25px;
+  padding: 28px 0;
 }
-.experience-gallery {
-  margin: 0;
-  min-width: 0;
+.experience-gallery { grid-column: 1 / -1; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
-.experience-gallery .experience-photo {
+.photo-grid figure { margin: 0; min-width: 0; }
+.photo-open {
   display: block;
   width: 100%;
-  height: auto;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
-  background: #203029;
   border: 1px solid #526055;
+  background: #203029;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
 }
-.experience-gallery .experience-photo[hidden] { display: none; }
-.experience-gallery figcaption {
-  margin-top: 7px;
-  color: #c4cbc3;
+.photo-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.photo-open:focus-visible { outline: 3px solid #a4c969; outline-offset: 3px; }
+.photo-grid figcaption {
+  margin-top: 6px;
   font-size: 11px;
   line-height: 1.5;
-}
-.gallery-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
   color: #c4cbc3;
-  font: 10px var(--mono);
 }
-.gallery-controls button {
-  border: 1px solid #68766c;
-  background: transparent;
+.project-card {
+  border: 1px solid var(--line);
+  background: #efeee7;
+  padding: 24px;
+}
+.project-card .project-info { padding: 0 0 20px; }
+.project-card .project-info h3 { font-size: 18px; }
+.project-card .project-info p { font-size: 13px; }
+.project-gallery .photo-open { background: #e0e4d9; border-color: #cfd5c7; }
+.project-gallery figcaption { color: #56615a; }
+.photo-dialog {
+  width: min(1000px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  border: 1px solid #526055;
+  background: var(--dark);
   color: #eff1e9;
-  padding: 4px 10px;
+  padding: 18px;
+}
+.photo-dialog::backdrop { background: #101914d9; }
+.photo-dialog img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.photo-dialog p { margin: 10px 0; font-size: 14px; }
+.photo-dialog button {
+  background: transparent;
+  border: 1px solid #68766c;
+  color: inherit;
+  padding: 6px 12px;
   cursor: pointer;
   font: inherit;
 }
-.gallery-controls button:hover,
-.gallery-controls button:focus-visible { background: #304237; }
-.education article { grid-template-columns: 180px minmax(0, 1fr); }
+.photo-close { display: block; margin: 0 0 12px auto; }
+.photo-navigation { display: flex; gap: 10px; }
+.photo-navigation[hidden] { display: none; }
+.language-level { display: inline; margin-left: 12px; color: #63764b; font-weight: 400; }
 @media (max-width: 800px) {
-  .experience-item { grid-template-columns: 110px minmax(0, 1fr) minmax(135px, 190px); }
-  .experience-item.no-gallery { grid-template-columns: 110px minmax(0, 1fr); }
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .experience-item, .experience-item.no-gallery { grid-template-columns: 110px minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  .experience-item, .experience-item.no-gallery { grid-template-columns: 1fr; }
-  .experience-date, .experience-main { grid-column: 1; }
-  .experience-gallery { max-width: 360px; margin-top: 8px; }
+  .portrait-wrap { padding: 25px 0 55px; }
+  .portrait-frame { width: min(220px, 65%); }
+  .hero { min-height: 0; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .experience-item, .experience-item.no-gallery { grid-template-columns: 1fr; gap: 10px; }
   .education article { grid-template-columns: 1fr; }
+  .project-card { padding: 14px; }
 }

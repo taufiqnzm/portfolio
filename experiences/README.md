@@ -1,6 +1,6 @@
-# Adding experience and photos
+# Experience and project photos
 
-Edit experiences.json to add or update a job. Each entry can have an images array. Use an empty array if you have no photos and the site will hide the gallery.
+Edit experiences.json to update the jobs shown on the site. Each job has an images array. All images appear together in a grid, with captions underneath. Select a photo to enlarge it.
 
 Example
 
@@ -15,6 +15,6 @@ Example
   ]
 }
 
-Upload images to experiences/images/company/ and use the path relative to experiences/images/ in the file field. Captions appear below each photo. The optional alt field describes the image for screen readers and defaults to the caption. When there are multiple images, the gallery shows previous and next buttons.
+Put photos in experiences/images/company/ and use paths relative to experiences/images/. Use an empty images array for jobs without photos. The alt field is optional and defaults to the caption.
 
-Keep commas between entries and use double quotes around text. Use photos you have permission to share and avoid private information.
+The selected project gallery is managed in projects/stes.json. The portrait is experiences/images/me.jpg.
