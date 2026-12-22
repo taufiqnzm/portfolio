@@ -92,6 +92,10 @@ async function loadExperience() {
     entries.forEach(entry => {
       const article = document.createElement("article");
       article.className = "experience-item";
+      const header = document.createElement("div");
+      header.className = "experience-header";
+      const details = document.createElement("div");
+      details.className = "experience-details";
       const date = document.createElement("div");
       date.className = "experience-date";
       date.textContent = entry.dates || "";
@@ -109,8 +113,22 @@ async function loadExperience() {
         item.textContent = text;
         list.append(item);
       });
-      main.append(title, company, list);
-      article.append(date, main);
+      main.append(title, company);
+      details.append(date);
+      header.append(main, details);
+      article.append(header);
+      if (Array.isArray(entry.technologies) && entry.technologies.length) {
+        const technologies = document.createElement("div");
+        technologies.className = "experience-technologies";
+        technologies.setAttribute("aria-label", "Technologies used");
+        entry.technologies.forEach(name => {
+          const tag = document.createElement("span");
+          tag.textContent = name;
+          technologies.append(tag);
+        });
+        details.append(technologies);
+      }
+      article.append(list);
       const gallery = document.createElement("div");
       gallery.className = "experience-gallery";
       renderGallery(gallery, entry.images || []);

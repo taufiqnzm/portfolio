@@ -27,6 +27,7 @@
     "role": "Web Developer",
     "organization": "Universiti Tun Hussein Onn Malaysia",
     "dates": "FEB 2024 — JUN 2024",
+    "technologies": ["Laravel", "Node.js", "Tailwind CSS", "Leaflet.js"],
     "highlights": [
       "Refactored Laravel code and fixed 20+ system issues to improve application performance.",
       "Prepared 50,000 user records for large-scale analytical testing.",
