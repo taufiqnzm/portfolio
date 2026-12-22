@@ -1,14 +1,14 @@
 [
+  { "file": "stes/login.png", "caption": "Login page" },
+  { "file": "stes/userdashboard.png", "caption": "User dashboard" },
+  { "file": "stes/listofteacherabsent.png", "caption": "Absent teacher list" },
+  { "file": "stes/stesform.png", "caption": "STES form" },
+  { "file": "stes/schoolinfopage.png", "caption": "School information" },
+  { "file": "stes/profilepage.png", "caption": "Profile page" },
+  { "file": "stes/personalhistory.png", "caption": "Personal history" },
+  { "file": "stes/settingspage(usermanual).png", "caption": "Settings page" },
   { "file": "stes/admindashboard.png", "caption": "Admin dashboard" },
   { "file": "stes/admindashboard2.png", "caption": "Admin dashboard · View 2" },
   { "file": "stes/admindashboard3.png", "caption": "Admin dashboard · View 3" },
-  { "file": "stes/listofallteachers.png", "caption": "Teacher list" },
-  { "file": "stes/listofteacherabsent.png", "caption": "Absent teacher list" },
-  { "file": "stes/login.png", "caption": "Login page" },
-  { "file": "stes/personalhistory.png", "caption": "Personal history" },
-  { "file": "stes/profilepage.png", "caption": "Profile page" },
-  { "file": "stes/schoolinfopage.png", "caption": "School information" },
-  { "file": "stes/settingspage(usermanual).png", "caption": "Settings page" },
-  { "file": "stes/stesform.png", "caption": "STES form" },
-  { "file": "stes/userdashboard.png", "caption": "User dashboard" }
+  { "file": "stes/listofallteachers.png", "caption": "Teacher list" }
 ]
