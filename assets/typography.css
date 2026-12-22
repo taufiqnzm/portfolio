@@ -1,0 +1,61 @@
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.site-header nav a, .social, .inline-link, .button,
+.site-foot > a:last-child, .site-foot small {
+  font-size: 14px;
+}
+.site-header nav a, .social { font-weight: 700; }
+.eyebrow, .hero-foot, .portrait-wrap small,
+.skills small, .project-info > small, .experience-date,
+.experience-technologies span, .education article > small,
+.site-foot small, .location {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.button { padding: 14px 20px; }
+.intro { font-size: 20px; line-height: 1.6; }
+h2 { font-size: clamp(36px, 4.5vw, 56px); }
+h3 { font-size: 22px; line-height: 1.35; }
+.about p, .project > div > p:last-child { font-size: 17px; line-height: 1.75; }
+.about .eyebrow { font-size: 12px; }
+.facts small { font-size: 13px; }
+.heading > p { font-size: 16px; }
+.skills article { min-height: 190px; }
+.skills h3 { font-size: 20px; }
+.skills p { font-size: 15px; }
+.experience-main h3 { font-size: 24px; }
+.experience-company { font-size: 16px; }
+.experience-points { font-size: 16px; line-height: 1.7; }
+.experience-points li { margin-bottom: 6px; }
+.education h3, .project-card .project-info h3 { font-size: 21px; }
+.education p, .project-card .project-info p { font-size: 16px; }
+.education .note { font-size: 14px; line-height: 1.6; }
+.recognition > div:last-child p {
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 14px 0;
+}
+.language-level { font-size: 15px; }
+.photo-grid figcaption { font-size: 14px; }
+.project-gallery.photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-gallery .photo-open { aspect-ratio: 16 / 10; }
+
+@media (max-width: 800px) {
+  .site-header nav a, .social { font-size: 13px; }
+  .project-gallery.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .site-header nav a { font-size: 12px; }
+  .inline-link { display: inline-block; margin: 12px 0 0 10px; font-size: 13px; }
+  .intro { font-size: 18px; }
+  .skills article { min-height: 160px; }
+  .skills h3 { font-size: 17px; }
+  .skills p, .skills small { font-size: 12px; }
+  .facts { flex-wrap: wrap; gap: 16px; }
+  .facts small, .site-foot small, .site-foot > a:last-child { font-size: 11px; }
+  .photo-grid figcaption { font-size: 12px; }
+  .experience-points { font-size: 15px; }
+}
