@@ -140,10 +140,11 @@ async function loadExperience() {
   }
 }
 
-async function loadProjectGallery() {
-  const host = document.querySelector("#project-gallery");
+async function loadProjectGallery(selector, source) {
+  const host = document.querySelector(selector);
+  if (!host) return;
   try {
-    const response = await fetch("projects/stes.json");
+    const response = await fetch(source);
     if (!response.ok) throw new Error("Could not load project images");
     renderGallery(host, await response.json());
   } catch (error) {
@@ -153,4 +154,5 @@ async function loadProjectGallery() {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 loadExperience();
-loadProjectGallery();
+loadProjectGallery("#project-gallery", "projects/stes.json");
+loadProjectGallery("#villa-gallery", "projects/villa-anakku.json");

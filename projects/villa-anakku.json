@@ -1,0 +1,11 @@
+[
+  { "file": "va/homepage.png", "caption": "Villa Anakku homepage" },
+  { "file": "va/loginandregister.png", "caption": "Login and registration" },
+  { "file": "va/booking.png", "caption": "Booking page" },
+  { "file": "va/admindashboard1.png", "caption": "Admin dashboard · View 1" },
+  { "file": "va/admindashboard2.png", "caption": "Admin dashboard · View 2" },
+  { "file": "va/adminbookinglist.png", "caption": "Admin booking list" },
+  { "file": "va/managepackage.png", "caption": "Package management" },
+  { "file": "va/addonsmanagement.png", "caption": "Add-ons management" },
+  { "file": "va/userprofilemanagement.png", "caption": "User profile management" }
+]
