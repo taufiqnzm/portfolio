@@ -1,5 +1,37 @@
 const imageRoot = "experiences/images/";
 
+function setupTheme() {
+  const toggle = document.querySelector(".theme-toggle");
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function updateControl() {
+    const nextMode = root.dataset.theme === "dark" ? "light" : "dark";
+    const label = "Switch to " + nextMode + " mode";
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+    meta.content = root.dataset.theme === "dark" ? "#151c19" : "#f4f2eb";
+  }
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("portfolio-theme", root.dataset.theme); } catch {}
+    updateControl();
+  });
+  updateControl();
+}
+
+function setupBackToTop() {
+  const button = document.querySelector(".back-to-top");
+  function updateVisibility() {
+    button.hidden = window.scrollY < 400;
+  }
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  button.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
+  });
+  updateVisibility();
+}
+
 function createLightbox() {
   const dialog = document.createElement("dialog");
   dialog.className = "photo-dialog";
@@ -154,6 +186,8 @@ async function loadProjectGallery(selector, source) {
 }
 
 document.querySelector("#year").textContent = new Date().getFullYear();
+setupTheme();
+setupBackToTop();
 loadExperience();
 loadProjectGallery("#project-gallery", "projects/stes.json");
 loadProjectGallery("#villa-gallery", "projects/villa-anakku.json");

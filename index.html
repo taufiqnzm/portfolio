@@ -1,17 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2eb">
+  <meta name="theme-color" content="#151c19">
   <meta name="description" content="Muhammad Taufiq's software engineering portfolio.">
-  <title>Muhammad Taufiq | Software Engineer</title>
+  <title>Muhammad Taufiq | Portfolio</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/gallery.css">
   <link rel="stylesheet" href="assets/typography.css">
+  <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/portfolio.js" defer></script>
 </head>
 <body>
@@ -21,7 +27,13 @@
       <a href="#about">About</a><a href="#experience">Experience</a>
       <a href="#projects">Projects</a><a href="#contact">Contact</a>
     </nav>
-    <a class="social" href="https://www.linkedin.com/in/mtaufiqnzm" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <div class="header-actions">
+      <a class="social" href="https://www.linkedin.com/in/mtaufiqnzm" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+      </button>
+    </div>
   </header>
   <main id="top">
     <section class="hero wrap">
@@ -136,6 +148,9 @@
       </div>
     </section>
   </main>
-  <footer class="wrap site-foot"><a class="logo" href="#top">MT<span>.</span></a><small>BUILT WITH CURIOSITY · <span id="year"></span></small><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="wrap site-foot"><a class="logo" href="#top">MT<span>.</span></a><small>BUILT WITH CURIOSITY · <span id="year"></span></small></footer>
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+  </button>
 </body>
 </html>
