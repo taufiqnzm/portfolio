@@ -42,6 +42,14 @@ h3 { font-size: 22px; line-height: 1.35; }
 .photo-grid figcaption { font-size: 14px; }
 .project-gallery.photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .project-gallery .photo-open { aspect-ratio: 16 / 10; }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.contact-email { margin: 14px 0 0; }
+.contact-email a { text-decoration: underline; text-underline-offset: 3px; }
+.contact .location { position: static; margin: 24px 0 0; }
 
 @media (max-width: 800px) {
   .site-header nav a, .social { font-size: 13px; }
