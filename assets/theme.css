@@ -38,40 +38,6 @@
 :root[data-theme="dark"] .portrait-frame { background: #26372b; border-color: #52634e; }
 .header-actions { display: flex; align-items: center; gap: 18px; }
 .light { color: #14211c; }
-#villa-gallery .photo-grid, #project-gallery .photo-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.gallery-pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin-top: 18px;
-}
-.gallery-pagination button {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--green);
-  color: #14211c;
-  font: 20px var(--sans);
-  cursor: pointer;
-}
-.gallery-pagination button:disabled {
-  opacity: .4;
-  cursor: default;
-}
-.gallery-pagination button:focus-visible {
-  outline: 3px solid #819d56;
-  outline-offset: 3px;
-}
-.gallery-pagination span { font-size: 14px; }
-@media (max-width: 600px) {
-  #villa-gallery .photo-grid, #project-gallery .photo-grid { grid-template-columns: 1fr; }
-}
 .contact-icon {
   display: grid;
   place-items: center;

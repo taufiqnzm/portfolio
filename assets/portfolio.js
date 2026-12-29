@@ -84,7 +84,7 @@ function createLightbox() {
 
 const openPhoto = createLightbox();
 
-function renderGallery(host, entries, pageSize = 0) {
+function renderGallery(host, entries) {
   const photos = entries.filter(entry => entry && entry.file).map(entry => ({
     src: imageRoot + entry.file.split("/").map(encodeURIComponent).join("/") +
       (entry.version ? "?v=" + encodeURIComponent(entry.version) : ""),
@@ -92,16 +92,9 @@ function renderGallery(host, entries, pageSize = 0) {
     alt: entry.alt || entry.caption || "Portfolio image"
   }));
   if (!photos.length) return;
-  const paginated = pageSize > 0 && photos.length > pageSize;
-  const grid = paginated ? document.createElement("div") : host;
-  grid.classList.add("photo-grid");
-  if (paginated) host.append(grid);
-  function showPage(page) {
-    grid.replaceChildren();
-    const start = paginated ? page * pageSize : 0;
-    const visible = paginated ? photos.slice(start, start + pageSize) : photos;
-    visible.forEach((photo, offset) => {
-    const index = start + offset;
+  host.classList.add("photo-grid");
+  host.replaceChildren();
+  photos.forEach((photo, index) => {
     const figure = document.createElement("figure");
     const button = document.createElement("button");
     button.type = "button";
@@ -119,38 +112,8 @@ function renderGallery(host, entries, pageSize = 0) {
       caption.textContent = photo.caption;
       figure.append(caption);
     }
-    grid.append(figure);
-    });
-  }
-  if (!paginated) {
-    showPage(0);
-    return;
-  }
-  const pages = Math.ceil(photos.length / pageSize);
-  let page = 0;
-  const controls = document.createElement("nav");
-  controls.className = "gallery-pagination";
-  controls.setAttribute("aria-label", "Gallery pages");
-  const previous = document.createElement("button");
-  const next = document.createElement("button");
-  previous.type = next.type = "button";
-  previous.textContent = "←";
-  next.textContent = "→";
-  previous.setAttribute("aria-label", "Previous gallery page");
-  next.setAttribute("aria-label", "Next gallery page");
-  const status = document.createElement("span");
-  status.setAttribute("aria-live", "polite");
-  function updatePage() {
-    showPage(page);
-    status.textContent = "Page " + (page + 1) + " of " + pages;
-    previous.disabled = page === 0;
-    next.disabled = page === pages - 1;
-  }
-  previous.addEventListener("click", () => { if (page > 0) { page--; updatePage(); } });
-  next.addEventListener("click", () => { if (page < pages - 1) { page++; updatePage(); } });
-  controls.append(previous, status, next);
-  host.append(controls);
-  updatePage();
+    host.append(figure);
+  });
 }
 
 async function loadExperience() {
@@ -211,13 +174,13 @@ async function loadExperience() {
   }
 }
 
-async function loadProjectGallery(selector, source, pageSize = 0) {
+async function loadProjectGallery(selector, source) {
   const host = document.querySelector(selector);
   if (!host) return;
   try {
     const response = await fetch(source);
     if (!response.ok) throw new Error("Could not load project images");
-    renderGallery(host, await response.json(), pageSize);
+    renderGallery(host, await response.json());
   } catch (error) {
     host.textContent = "Project images are currently unavailable.";
   }
@@ -227,5 +190,5 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 setupTheme();
 setupBackToTop();
 loadExperience();
-loadProjectGallery("#project-gallery", "projects/stes.json?version=2", 4);
-loadProjectGallery("#villa-gallery", "projects/villa-anakku.json?version=2", 4);
+loadProjectGallery("#project-gallery", "projects/stes.json?version=2");
+loadProjectGallery("#villa-gallery", "projects/villa-anakku.json?version=2");
