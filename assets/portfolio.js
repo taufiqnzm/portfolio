@@ -54,7 +54,8 @@ const openPhoto = createLightbox();
 
 function renderGallery(host, entries) {
   const photos = entries.filter(entry => entry && entry.file).map(entry => ({
-    src: imageRoot + entry.file.split("/").map(encodeURIComponent).join("/"),
+    src: imageRoot + entry.file.split("/").map(encodeURIComponent).join("/") +
+      (entry.version ? "?v=" + encodeURIComponent(entry.version) : ""),
     caption: entry.caption || "",
     alt: entry.alt || entry.caption || "Portfolio image"
   }));
