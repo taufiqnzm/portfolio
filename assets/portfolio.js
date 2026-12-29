@@ -227,5 +227,5 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 setupTheme();
 setupBackToTop();
 loadExperience();
-loadProjectGallery("#project-gallery", "projects/stes.json");
+loadProjectGallery("#project-gallery", "projects/stes.json?version=2", 4);
 loadProjectGallery("#villa-gallery", "projects/villa-anakku.json?version=2", 4);

@@ -38,7 +38,7 @@
 :root[data-theme="dark"] .portrait-frame { background: #26372b; border-color: #52634e; }
 .header-actions { display: flex; align-items: center; gap: 18px; }
 .light { color: #14211c; }
-#villa-gallery .photo-grid {
+#villa-gallery .photo-grid, #project-gallery .photo-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .gallery-pagination {
@@ -70,7 +70,7 @@
 }
 .gallery-pagination span { font-size: 14px; }
 @media (max-width: 600px) {
-  #villa-gallery .photo-grid { grid-template-columns: 1fr; }
+  #villa-gallery .photo-grid, #project-gallery .photo-grid { grid-template-columns: 1fr; }
 }
 .contact-icon {
   display: grid;
