@@ -190,4 +190,4 @@ setupTheme();
 setupBackToTop();
 loadExperience();
 loadProjectGallery("#project-gallery", "projects/stes.json");
-loadProjectGallery("#villa-gallery", "projects/villa-anakku.json");
+loadProjectGallery("#villa-gallery", "projects/villa-anakku.json?version=2");
