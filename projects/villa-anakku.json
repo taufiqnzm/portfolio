@@ -1,11 +1,10 @@
 [
-  { "file": "va/homepage.png", "caption": "Villa Anakku homepage", "version": "588d760" },
   { "file": "va/loginandregister.png", "caption": "Login and registration", "version": "588d760" },
+  { "file": "va/homepage.png", "caption": "Villa Anakku homepage", "version": "588d760" },
+  { "file": "va/userprofilemanagement.png", "caption": "User profile management", "version": "588d760" },
   { "file": "va/booking.png", "caption": "Booking page", "version": "588d760" },
   { "file": "va/admindashboard1.png", "caption": "Admin dashboard · View 1", "version": "588d760" },
   { "file": "va/admindashboard2.png", "caption": "Admin dashboard · View 2", "version": "588d760" },
   { "file": "va/adminbookinglist.png", "caption": "Admin booking list", "version": "588d760" },
-  { "file": "va/managepackage.png", "caption": "Package management", "version": "588d760" },
-  { "file": "va/addonsmanagement.png", "caption": "Add-ons management", "version": "588d760" },
-  { "file": "va/userprofilemanagement.png", "caption": "User profile management", "version": "588d760" }
+  { "file": "va/managepackage.png", "caption": "Package management", "version": "588d760" }
 ]
